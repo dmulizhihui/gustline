@@ -16,6 +16,8 @@ An AI coding agent helped develop the rules, Kotlin and JavaScript implementatio
 
 I used IntelliJ IDEA Community 2025.2.6.5 through its command-line formatter and inspection runner, and Kotlin/JVM 2.1.21 from its Kotlin plugin. The generated course book matched the prototype byte for byte. The repo includes a [project inspection profile](.idea/inspectionProfiles/Booth.xml) and [shared run configurations](.run). The command-line steps in the [README](README.md) let the booth crew reproduce the build. No Air, Junie, GRID feed, paid model API or plugin license is required to operate it.
 
+The command-line inspection needed a local JDK class path on this machine. I checked a copy of the same Kotlin source against the extracted JDK 17 base module and the bundled standard library. A spelling warning led to a useful change. The status line now says “30 gold rings”, exactly what a booth host should count on screen. The brand name and the TSV field for bullseyes stay as written. Compilation and replay tests below are the scoring check.
+
 ## How to challenge a score
 
 The Node checks exercised 12,800 flights across 64 tracks. They exported 960 records, including precisely timed flights, deliberate errors, empty runs and the two teaching pilots. The Kotlin checker agreed on all 960. To see what failure looks like, change the score column on a copy of one line and run the audit on that copy. The checker reports the offending row.

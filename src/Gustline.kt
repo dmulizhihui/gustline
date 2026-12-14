@@ -132,7 +132,7 @@ fun main(args: Array<String>) {
                 check(replay(c, emptyList()).score == 0)
                 check(replay(c, course.map { it.at }).decoyErrors == 6)
             }
-            println("Course book OK. 64 tracks, 36 gates each, 30 scoreable.")
+            println("Course book OK. 64 tracks, 36 gates each, 30 gold rings.")
             if (args.size == 2) audit(File(args[1]), true)
         }
 
