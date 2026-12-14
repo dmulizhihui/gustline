@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#102540">
+<meta name="description" content="A one-button timing sprint. Thread the rings, dodge the crosswinds and win the harbor in 31 seconds. Play solo or challenge a friend on one keyboard.">
+<title>Gustline · A kite timing duel</title>
+<link rel="icon" href="mark.svg">
+<link rel="stylesheet" href="arena.css">
+<script type="module" src="arena.mjs"></script>
+</head>
+<body>
+<main id="field" data-view="home" aria-label="Gustline arcade">
+ <canvas id="sky" width="1600" height="900" role="img" aria-label="Paper kites over a harbor. Tap as a gold ring reaches your kite. Skip every red cross.">Gustline requires Canvas and JavaScript.</canvas>
+ <div class="commands">
+  <button class="small" id="sound" aria-pressed="false" title="Toggle sound">Sound off</button>
+  <button class="small" id="manual">How to play</button>
+  <a class="small" id="board" href="#board" target="_blank" rel="noopener">Live board ↗</a>
+ </div>
+ <section id="choose" class="endcap" aria-label="Select a flight">
+  <button id="one" class="big primary"><b>Fly solo</b><span>Space</span></button>
+  <button id="two" class="big alt"><b>Duel</b><span>A + L</span></button>
+  <button id="show" class="big plain">Watch a round</button>
+ </section>
+ <section id="inPlay" hidden aria-label="Tap controls">
+  <button id="abandon" class="small">Exit round</button>
+  <div class="endcap">
+   <button class="big primary" id="padA">Tap A</button>
+   <button class="big alt" id="padB">Tap L</button>
+   <button class="big primary" id="endDemo" hidden>Play now</button>
+  </div>
+ </section>
+ <section id="review" class="endcap" hidden aria-label="Next flight">
+  <button id="retry" class="big primary"><b>Fly again</b><span>Enter</span></button>
+  <button id="next" class="big alt">New player</button>
+  <a class="big plain" href="#board" target="_blank" rel="noopener">Live board ↗</a>
+ </section>
+ <section id="actions" hidden>
+   <button class="small" id="log">Flight log</button>
+   <button class="small" id="export">Export results</button>
+   <button class="small" id="full">Full screen</button>
+   <a class="small" href="#">Play</a>
+ </section>
+ <p id="announce" class="sr" aria-live="polite">Loading course book</p>
+ <noscript>Enable JavaScript to fly.</noscript>
+</main>
+<aside id="phone">Turn sideways for a wider course. Tap the coral or mint pad to play.</aside>
+<dialog id="guide" aria-labelledby="guideTitle">
+ <h1 id="guideTitle">Fly on the beat.</h1>
+ <p>Fly solo with <kbd>Space</kbd> or duel with <kbd>A</kbd> and <kbd>L</kbd>. On touchscreens, use the colored pads. Headphones optional.</p>
+ <ol>
+  <li><b>Tap</b> when a gold ring surrounds your kite. You have 170 ms on each side. Closer to the center earns more.</li>
+  <li><b>Skip</b> the red cross. A tap costs up to 120 points and breaks your chain. The first tap per gate counts, even if early.</li>
+  <li><b>Build a chain.</b> Each previous hit in your streak adds five points, up to forty. A perfect day is 6,570.</li>
+ </ol>
+ <p>One shared course per local day. The ten best scored flights stay in this browser. No sign-in. Open the live board on a second screen with the same browser profile. Press Escape to clear a round.</p>
+ <footer><button class="small" id="close">Got it</button><button class="small" id="motion" aria-pressed="false">Reduce motion</button><button class="small" id="screen">Full screen</button></footer>
+</dialog>
+<dialog id="records" aria-labelledby="logTitle">
+ <h1 id="logTitle">Flight log</h1>
+ <p>One row per ranked pilot. A duel shares a flight ID. Tap times start at zero after countdown. Download as TSV with Export results or copy these lines.</p>
+ <textarea readonly id="sheet" spellcheck="false" aria-label="Tab-separated flight records" wrap="off" rows="7"></textarea>
+ <footer><button class="small" id="select">Select all</button><button class="small" id="dismiss">Close log</button></footer>
+</dialog>
+</body>
+</html>

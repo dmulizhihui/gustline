@@ -1,0 +1,12 @@
+*.tsv
+*.jar
+*.iml~
+/out/
+/build/
+.idea/*
+!.idea/modules.xml
+!.idea/misc.xml
+!.idea/inspectionProfiles/
+.openai/
+.DS_Store
+node_modules/
